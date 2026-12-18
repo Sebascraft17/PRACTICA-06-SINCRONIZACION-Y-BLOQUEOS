@@ -1,13 +1,16 @@
 package controlador;
 
 import modelo.CursoDocente;
+import vista.VistaConsola;
 
 public class HiloDocente extends Thread {
     private CursoDocente curso;
+    private VistaConsola vista;
 
-    public HiloDocente(CursoDocente curso) {
+    public HiloDocente(CursoDocente curso, VistaConsola vista) {
         super(curso.getNombreDocente());
         this.curso = curso;
+        this.vista = vista;
     }
 
     @Override
@@ -40,10 +43,7 @@ public class HiloDocente extends Thread {
         }
 
         curso.setPromedioTotal(sumaCurso / est.length);
-
-        synchronized (System.out) {
-            System.out.println(curso.getNombreDocente() + " - Promedio total: " + curso.getPromedioTotal());
-        }
+        vista.imprimirTabla(curso);
     }
 
     public CursoDocente getCurso() {
